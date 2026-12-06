@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="https://indgroup.ma/schemas/maintenance-requests"
+           xmlns="https://indgroup.ma/schemas/maintenance-requests"
+           elementFormDefault="qualified">
+
+  <!-- Simple Types / Enumerations -->
+  <xs:simpleType name="CodeType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_-]{2,50}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="ExternalRequestIdType">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z0-9_-]{5,80}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="InterventionTypeEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PREVENTIVE"/>
+      <xs:enumeration value="CORRECTIVE"/>
+      <xs:enumeration value="INSPECTION"/>
+      <xs:enumeration value="EMERGENCY"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PriorityEnum">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="LOW"/>
+      <xs:enumeration value="MEDIUM"/>
+      <xs:enumeration value="HIGH"/>
+      <xs:enumeration value="CRITICAL"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="NonEmptyTitleType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="3"/>
+      <xs:maxLength value="200"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- Complex Types -->
+  <xs:complexType name="PartRequirementType">
+    <xs:sequence>
+      <xs:element name="partSku" type="CodeType"/>
+      <xs:element name="quantity" type="xs:positiveInteger"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="RequestedPartsListType">
+    <xs:sequence>
+      <xs:element name="part" type="PartRequirementType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="MaintenanceRequestType">
+    <xs:sequence>
+      <xs:element name="externalRequestId" type="ExternalRequestIdType"/>
+      <xs:element name="siteCode" type="CodeType"/>
+      <xs:element name="assetTag" type="CodeType"/>
+      <xs:element name="title" type="NonEmptyTitleType"/>
+      <xs:element name="description" type="xs:string"/>
+      <xs:element name="interventionType" type="InterventionTypeEnum"/>
+      <xs:element name="priority" type="PriorityEnum"/>
+      <xs:element name="scheduledStart" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="scheduledEnd" type="xs:dateTime" minOccurs="0"/>
+      <xs:element name="requestedParts" type="RequestedPartsListType" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- Root Element -->
+  <xs:element name="maintenanceRequests">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="request" type="MaintenanceRequestType" minOccurs="1" maxOccurs="unbounded"/>
+      </xs:sequence>
+      <xs:attribute name="batchId" type="CodeType" use="required"/>
+      <xs:attribute name="generatedAt" type="xs:dateTime" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>

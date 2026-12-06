@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<maintenanceRequests xmlns="https://indgroup.ma/schemas/maintenance-requests"
+                     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                     xsi:schemaLocation="https://indgroup.ma/schemas/maintenance-requests ../schemas/maintenance_requests.xsd"
+                     batchId="BATCH-20261204-01"
+                     generatedAt="2026-12-04T10:15:00Z">
+
+  <request>
+    <externalRequestId>XML-REQ-2026-0101</externalRequestId>
+    <siteCode>CASA-IND-01</siteCode>
+    <assetTag>EQ-CMP-101</assetTag>
+    <title>Air intake filter and oil check on Compressor C1</title>
+    <description>Scheduled mid-month preventive inspection and oil top-up after shift vibration alert.</description>
+    <interventionType>PREVENTIVE</interventionType>
+    <priority>MEDIUM</priority>
+    <scheduledStart>2026-12-08T08:30:00+01:00</scheduledStart>
+    <scheduledEnd>2026-12-08T11:30:00+01:00</scheduledEnd>
+    <requestedParts>
+      <part>
+        <partSku>PART-FLT-OIL09</partSku>
+        <quantity>1</quantity>
+      </part>
+      <part>
+        <partSku>PART-LUB-SYN20</partSku>
+        <quantity>5</quantity>
+      </part>
+    </requestedParts>
+  </request>
+
+  <request>
+    <externalRequestId>XML-REQ-2026-0102</externalRequestId>
+    <siteCode>CASA-IND-01</siteCode>
+    <assetTag>EQ-CNV-102</assetTag>
+    <title>Emergency conveyor drive belt and bearing kit replacement</title>
+    <description>Line B2 tripped thermal overload due to belt slippage and seized idler bearing.</description>
+    <interventionType>EMERGENCY</interventionType>
+    <priority>CRITICAL</priority>
+    <scheduledStart>2026-12-05T14:00:00+01:00</scheduledStart>
+    <scheduledEnd>2026-12-05T18:00:00+01:00</scheduledEnd>
+    <requestedParts>
+      <part>
+        <partSku>PART-BELT-HTD14</partSku>
+        <quantity>2</quantity>
+      </part>
+      <part>
+        <partSku>PART-BRG-6205</partSku>
+        <quantity>4</quantity>
+      </part>
+    </requestedParts>
+  </request>
+
+  <request>
+    <externalRequestId>XML-REQ-2026-0103</externalRequestId>
+    <siteCode>JORF-CHM-02</siteCode>
+    <assetTag>EQ-PMP-201</assetTag>
+    <title>Post-repair ultrasonic thickness inspection on Acid Pump P4</title>
+    <description>Non-destructive wall thickness and flange alignment verification without part replacement.</description>
+    <interventionType>INSPECTION</interventionType>
+    <priority>LOW</priority>
+    <scheduledStart>2026-12-10T09:00:00+01:00</scheduledStart>
+    <scheduledEnd>2026-12-10T10:30:00+01:00</scheduledEnd>
+  </request>
+
+</maintenanceRequests>

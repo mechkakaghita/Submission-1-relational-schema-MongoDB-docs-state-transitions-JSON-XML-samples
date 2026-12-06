@@ -1,0 +1,188 @@
+[
+  {
+    "_id": "67531a10f1a2b3c4d5e60001",
+    "schema_version": "1.0",
+    "intervention_id": 1,
+    "intervention_ref": "INT-2026-0001",
+    "report_status": "FINALIZED",
+    "site": {
+      "site_id": 1,
+      "site_code": "CASA-IND-01",
+      "name": "Casablanca Main Assembly Plant"
+    },
+    "equipment": {
+      "equipment_id": 1,
+      "asset_tag": "EQ-CMP-101",
+      "category": "COMPRESSOR",
+      "manufacturer": "Atlas Copco",
+      "model": "GA-90"
+    },
+    "technician": {
+      "technician_id": 1,
+      "employee_code": "TECH-001",
+      "full_name": "Youssef El Amrani",
+      "specialty": "ELECTROMECHANICAL"
+    },
+    "execution_summary": {
+      "started_at": "2026-12-01T08:15:00+01:00",
+      "completed_at": "2026-12-01T11:10:00+01:00",
+      "duration_minutes": 175,
+      "outcome": "RESOLVED",
+      "root_cause": "Scheduled 2000h lubricant degradation and filter saturation",
+      "safety_checks_passed": true,
+      "recommendations": "Schedule vibration baseline check at next 4000h interval."
+    },
+    "diagnostics": {
+      "fault_codes": ["WARN-OIL-DP-02"],
+      "observations": "Old oil filter showed moderate particulate buildup; zero metallic shavings detected in sump.",
+      "measurements": [
+        {
+          "parameter": "discharge_pressure",
+          "value": 7.8,
+          "unit": "bar",
+          "nominal_min": 7.0,
+          "nominal_max": 8.5,
+          "within_spec": true
+        },
+        {
+          "parameter": "oil_temperature",
+          "value": 81.4,
+          "unit": "C",
+          "nominal_min": 60.0,
+          "nominal_max": 95.0,
+          "within_spec": true
+        },
+        {
+          "parameter": "rms_vibration",
+          "value": 2.1,
+          "unit": "mm/s",
+          "nominal_min": 0.0,
+          "nominal_max": 4.5,
+          "within_spec": true
+        }
+      ]
+    },
+    "checklist": [
+      {
+        "step_no": 1,
+        "task": "Isolate power supply and apply LOTO tag",
+        "status": "PASS",
+        "notes": "Lockout verified with zero residual line pressure"
+      },
+      {
+        "step_no": 2,
+        "task": "Drain old oil and replace spin-on filter PART-FLT-OIL09",
+        "status": "PASS",
+        "notes": "8 liters of ISO VG 46 synthetic oil refilled (2 liters returned to store)"
+      },
+      {
+        "step_no": 3,
+        "task": "Run 20-minute load test and inspect for leaks",
+        "status": "PASS",
+        "notes": "No leaks observed; pressure steady at 7.8 bar"
+      }
+    ],
+    "parts_used": [
+      {
+        "part_id": 2,
+        "part_sku": "PART-FLT-OIL09",
+        "name": "High-Pressure Hydraulic Oil Filter",
+        "quantity_consumed": 1,
+        "unit_of_measure": "UNIT",
+        "unit_cost": 420.0
+      },
+      {
+        "part_id": 5,
+        "part_sku": "PART-LUB-SYN20",
+        "name": "Synthetic Compressor Oil ISO VG 46",
+        "quantity_consumed": 8,
+        "unit_of_measure": "LITER",
+        "unit_cost": 145.0
+      }
+    ],
+    "attachments": [
+      {
+        "filename": "eq_cmp_101_pressure_log.csv",
+        "content_type": "text/csv",
+        "checksum_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "uploaded_at": "2026-12-01T11:15:00+01:00"
+      }
+    ],
+    "created_at": "2026-12-01T11:12:00+01:00",
+    "updated_at": "2026-12-01T11:30:00+01:00"
+  },
+  {
+    "_id": "67531a10f1a2b3c4d5e60002",
+    "schema_version": "1.0",
+    "intervention_id": 2,
+    "intervention_ref": "INT-2026-0002",
+    "report_status": "DRAFT",
+    "site": {
+      "site_id": 2,
+      "site_code": "JORF-CHM-02",
+      "name": "Jorf Lasfar Chemical Terminal"
+    },
+    "equipment": {
+      "equipment_id": 3,
+      "asset_tag": "EQ-PMP-201",
+      "category": "PUMP",
+      "manufacturer": "Grundfos",
+      "model": "CRN-45"
+    },
+    "technician": {
+      "technician_id": 2,
+      "employee_code": "TECH-002",
+      "full_name": "Salma Benali",
+      "specialty": "HYDRAULICS"
+    },
+    "execution_summary": {
+      "started_at": "2026-12-04T08:00:00+01:00",
+      "completed_at": null,
+      "duration_minutes": null,
+      "outcome": "PENDING",
+      "root_cause": "Suspected Viton elastomer swelling on primary shaft seal",
+      "safety_checks_passed": true,
+      "recommendations": "Verify acid concentration logs before restarting pump."
+    },
+    "diagnostics": {
+      "fault_codes": ["ERR-SEAL-LEAK-01", "WARN-TEMP-HIGH-03"],
+      "observations": "Pump flushed and isolated. Shaft sleeve shows slight scoring (< 0.05mm); replacing mechanical seal.",
+      "measurements": [
+        {
+          "parameter": "casing_temperature",
+          "value": 74.2,
+          "unit": "C",
+          "nominal_min": 20.0,
+          "nominal_max": 65.0,
+          "within_spec": false
+        },
+        {
+          "parameter": "suction_pressure",
+          "value": 1.4,
+          "unit": "bar",
+          "nominal_min": 1.0,
+          "nominal_max": 2.5,
+          "within_spec": true
+        }
+      ]
+    },
+    "checklist": [
+      {
+        "step_no": 1,
+        "task": "Neutralize acid line, flush, and confirm LOTO clearance",
+        "status": "PASS",
+        "notes": "pH check neutral at drain valve"
+      },
+      {
+        "step_no": 2,
+        "task": "Install new Viton mechanical shaft seal PART-SEAL-VIT80",
+        "status": "IN_PROGRESS",
+        "notes": "Old seal removed; cleaning seal chamber"
+      }
+    ],
+    "parts_used": [],
+    "attachments": [],
+    "created_at": "2026-12-04T08:20:00+01:00",
+    "updated_at": "2026-12-04T09:45:00+01:00"
+  }
+]

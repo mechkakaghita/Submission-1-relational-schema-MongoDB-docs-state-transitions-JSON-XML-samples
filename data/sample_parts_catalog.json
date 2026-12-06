@@ -1,0 +1,102 @@
+{
+  "catalog_version": "1.0.0",
+  "exported_at": "2026-12-04T09:00:00Z",
+  "source_system": "SAP-ERP-MM",
+  "parts": [
+    {
+      "part_sku": "PART-BRG-6205",
+      "name": "SKF 6205-2RS Deep Groove Ball Bearing",
+      "description": "Sealed deep groove ball bearing 25x52x15mm",
+      "category": "BEARINGS",
+      "unit_of_measure": "UNIT",
+      "unit_cost": 185.0,
+      "reorder_level": 10,
+      "supplier_name": "SKF Maroc",
+      "is_active": true,
+      "site_stock": [
+        {
+          "site_code": "CASA-IND-01",
+          "quantity_on_hand": 24,
+          "bin_location": "A1-R02"
+        },
+        {
+          "site_code": "JORF-CHM-02",
+          "quantity_on_hand": 12,
+          "bin_location": "J1-R01"
+        }
+      ]
+    },
+    {
+      "part_sku": "PART-FLT-OIL09",
+      "name": "High-Pressure Hydraulic Oil Filter",
+      "description": "10-micron spin-on hydraulic oil filter cartridge",
+      "category": "FILTERS",
+      "unit_of_measure": "UNIT",
+      "unit_cost": 420.0,
+      "reorder_level": 5,
+      "supplier_name": "Parker Hannifin",
+      "is_active": true,
+      "site_stock": [
+        {
+          "site_code": "CASA-IND-01",
+          "quantity_on_hand": 10,
+          "bin_location": "A2-R01"
+        }
+      ]
+    },
+    {
+      "part_sku": "PART-SEAL-VIT80",
+      "name": "Viton Mechanical Shaft Seal 80mm",
+      "description": "Chemical-resistant Viton shaft seal for acid pumps",
+      "category": "SEALS",
+      "unit_of_measure": "UNIT",
+      "unit_cost": 950.0,
+      "reorder_level": 4,
+      "supplier_name": "John Crane",
+      "is_active": true,
+      "site_stock": [
+        {
+          "site_code": "JORF-CHM-02",
+          "quantity_on_hand": 5,
+          "bin_location": "J2-R03"
+        }
+      ]
+    },
+    {
+      "part_sku": "PART-BELT-HTD14",
+      "name": "HTD 14M Timing Belt 1890mm",
+      "description": "Heavy-duty rubber synchronous conveyor drive belt",
+      "category": "BELTS",
+      "unit_of_measure": "UNIT",
+      "unit_cost": 680.0,
+      "reorder_level": 4,
+      "supplier_name": "Gates Industrial",
+      "is_active": true,
+      "site_stock": [
+        {
+          "site_code": "CASA-IND-01",
+          "quantity_on_hand": 6,
+          "bin_location": "B1-R04"
+        }
+      ]
+    },
+    {
+      "part_sku": "PART-LUB-SYN20",
+      "name": "Synthetic Compressor Oil ISO VG 46",
+      "description": "High-temperature rotary compressor lubricant",
+      "category": "LUBRICANTS",
+      "unit_of_measure": "LITER",
+      "unit_cost": 145.0,
+      "reorder_level": 20,
+      "supplier_name": "TotalEnergies",
+      "is_active": true,
+      "site_stock": [
+        {
+          "site_code": "CASA-IND-01",
+          "quantity_on_hand": 45,
+          "bin_location": "C1-TANK"
+        }
+      ]
+    }
+  ]
+}
