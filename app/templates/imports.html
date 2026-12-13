@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0;">Validated JSON &amp; XML Imports</h2>
+  <form method="post" enctype="multipart/form-data" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+    <input type="file" name="file" accept=".json,.xml" />
+    <button type="submit" name="action" value="upload">Upload &amp; Import</button>
+    <button type="submit" name="action" value="sample_json" class="secondary">Import Sample JSON Catalog</button>
+    <button type="submit" name="action" value="sample_xml" class="secondary">Import Sample XML Requests</button>
+  </form>
+</div>
+
+{% if last_report %}
+<div class="card">
+  <h3 style="margin-top:0;">Last Import Report: {{ last_report.file_name }} ({{ last_report.status }})</h3>
+  <p>
+    Total: <strong>{{ last_report.total_records }}</strong> |
+    Inserted: <strong>{{ last_report.inserted_count }}</strong> |
+    Updated: <strong>{{ last_report.updated_count }}</strong> |
+    Skipped (replay): <strong>{{ last_report.skipped_count }}</strong> |
+    Errors: <strong>{{ last_report.error_count }}</strong>
+  </p>
+  {% if last_report.errors %}
+    <ul>
+      {% for err in last_report.errors %}<li>{{ err }}</li>{% endfor %}
+    </ul>
+  {% endif %}
+</div>
+{% endif %}
+
+<div class="card">
+  <h3 style="margin-top:0;">Recent Import Logs</h3>
+  <table>
+    <thead>
+      <tr><th>Type</th><th>File</th><th>Status</th><th>Total</th><th>Inserted</th><th>Updated</th><th>Skipped</th><th>Errors</th></tr>
+    </thead>
+    <tbody>
+      {% for log in logs %}
+        <tr>
+          <td>{{ log.import_type }}</td>
+          <td>{{ log.file_name }}</td>
+          <td><span class="badge">{{ log.status }}</span></td>
+          <td>{{ log.total_records }}</td>
+          <td>{{ log.inserted_count }}</td>
+          <td>{{ log.updated_count }}</td>
+          <td>{{ log.skipped_count }}</td>
+          <td>{{ log.error_count }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8">No imports recorded yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
